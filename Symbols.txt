@@ -6,8 +6,10 @@ Copy/Paste the following unicode symbols
 - Media control:        ▶ ⏸ ⏯ ⏹ ⏺ ⏏ ⏮ ⏪ ⏩ ⏭ ℹ
 - Technical:            ⌀ ⏚ ⏛ ⚠ ⚡ ⌁ ∿ ⏦ ⎓ ⎍ ⎎
 - Mix:                  ☺ ☹ 👍 👎 ⌛ ⌚ ⏱ ⏲ ☀ ☁ ★ ☆ □ ♡ ♥ ❤
-- Math:                 ± ≠ ≈ ≅ ≤ ≥ ½ ⅓ ¼ ⅛ ∞ ƒ √ ∑ ∫ ∂ ∆
-- Multiply/dot op.:     ⋅
+- Math:                 ± ½ ⅓ ¼ ⅛ ∞ ƒ √ ∑ ∫ ∂ ∆
+- Relational:           ≡ ≠ ≈ ≅ ≃ ≤ ≥
+- Multiply:             ⋅ ×
+- Divide:               ÷
 - Greek alphabet:
   LaTeX                 Unicode
   lower     upper       lower upper
