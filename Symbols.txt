@@ -10,6 +10,7 @@ Copy/Paste the following unicode symbols
 - Relational:           ≡ ≠ ≈ ≅ ≃ ≤ ≥
 - Multiply:             ⋅ ×
 - Divide:               ÷
+- Parallel to:          ∥
 - Greek alphabet:
   LaTeX                 Unicode
   lower     upper       lower upper
