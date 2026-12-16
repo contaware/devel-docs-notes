@@ -7,7 +7,7 @@ Copy/Paste the following unicode symbols
 - Technical:            ⌀ ⏚ ⏛ ⚠ ⚡ ⌁ ∿ ⏦ ⎓ ⎍ ⎎
 - Mix:                  ☺ ☹ 👍 👎 ⌛ ⌚ ⏱ ⏲ ☀ ☁ ★ ☆ □ ♡ ♥ ❤
 - Math:                 ± ½ ⅓ ¼ ⅛ ∞ ƒ √ ∑ ∫ ∂ ∆
-- Relational:           ≡ ≠ ≈ ≅ ≃ ≤ ≥
+- Relational:           ≡ ≠ ≈ ≅ ≃ ≤ ≥ ≪ ≫
 - Multiply:             ⋅ ×
 - Divide:               ÷
 - Parallel to:          ∥
