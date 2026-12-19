@@ -38,6 +38,8 @@ Copy/Paste the following unicode symbols
   \chi      X           χ     Χ
   \psi      \Psi        ψ     Ψ
   \omega    \Omega      ω     Ω
+Note: although the micro sign µ (U+00B5) and the Greek mu μ (U+03BC) 
+      differ in codepoint, they are usually displayed the same.
 
 
 Copy/paste the following unicode superscript/subscript (some are missing)
