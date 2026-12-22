@@ -442,6 +442,9 @@ Restore in two steps:
 RESTORE DATABASE [mydb] FROM DISK = 'backup-mydb-full.bak' WITH NORECOVERY;
 RESTORE DATABASE [mydb] FROM DISK = 'backup-mydb-diff.bak' WITH RECOVERY;
 
+Note that SQL Server Express does not support native backup compression 
+through WITH COMPRESSION, but it can restore compressed .bak files.
+
 To backup with SSMS (SQL Server Management Studio):
 Right-click a database and choose "Tasks - Back Up...".
 
