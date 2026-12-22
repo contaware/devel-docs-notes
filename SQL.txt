@@ -65,10 +65,10 @@ Database
 
 CREATE DATABASE record_company;
 DROP DATABASE record_company;
+
 SHOW DATABASES;
-for MSSQL we must use:
-SELECT name, compatibility_level, collation_name FROM sys.databases;
-SELECT name, filename FROM master.dbo.sysdatabases;
+SELECT name, compatibility_level, collation_name FROM sys.databases; -- for MSSQL
+SELECT name, filename FROM master.dbo.sysdatabases;                  -- for MSSQL
 
 Before starting with the SQL commands, select a database:
 USE record_company;
@@ -429,17 +429,37 @@ Notes: - Can leave out -S localhost,1433 which is the default.
        - Use -d db-name to target the given database, it must exist. 
        - Use -i .\script.sql to execute the provided script.
 
-MSSQL supports a non-standard SQL command to trigger a backup:
+MSSQL supports non-standard SQL commands for backup/restore:
 BACKUP DATABASE [mydb] TO DISK = 'backup-mydb.bak';
+Restore:
+RESTORE DATABASE [mydb] FROM DISK = 'backup-mydb.bak' WITH RECOVERY;
 
-MSSQL supports a non-standard SQL command to restore a backup:
-RESTORE DATABASE [mydb] FROM DISK = 'backup-mydb.bak' WITH REPLACE, RECOVERY;
+MSSQL supports also differential backups, SQL Server automatically 
+identifies the most recent eligible full backup (created without 
+WITH COPY_ONLY) as the differential base:
+BACKUP DATABASE [mydb] TO DISK = 'backup-mydb-diff.bak' WITH DIFFERENTIAL;
+Restore in two steps:
+RESTORE DATABASE [mydb] FROM DISK = 'backup-mydb-full.bak' WITH NORECOVERY;
+RESTORE DATABASE [mydb] FROM DISK = 'backup-mydb-diff.bak' WITH RECOVERY;
 
 To backup with SSMS (SQL Server Management Studio):
 Right-click a database and choose "Tasks - Back Up...".
 
 To restore with SSMS:
-Right-click on "Databases" and choose "Restore Database...".
+Right-click on "Databases" and choose "Restore Database..." 
+or right-click on a database and choose "Tasks - Restore - Database...". 
+Choose "Device" and "Add" the full backup file to restore.
+
+To restore a differential backup with SSMS:
+Right-click on "Databases" and choose "Restore Database..." 
+or right-click on a database and choose "Tasks - Restore - Database...". 
+Choose "Device" and "Add" both files, the full and the differential backups.
+
+Restore from .mdf file with SSMS:
+Place the .mdf and .ldf files into the server's DATA folder. 
+Right-click on "Databases" and choose "Attach...", click "Add" 
+and select the .mdf file. If you do not have the .ldf file, in the 
+lower box select the .ldf file and click "Remove" before attaching.
 
 Export with SSMS:
 Right-click a database and choose "Tasks - Generate Scripts...". 
@@ -453,3 +473,10 @@ Attention: it does not generate a standard SQL, because it adds "go"
 Import with SSMS:
 Just open an .sql file and execute it.
 
+Notes for SSMS:
+1. If an operation fails with "Exclusive access could not be obtained because 
+   the database is in use", probably you have a query window open, close it, 
+   click the server node and disconnect + reconnect.
+2. When you restore a database over an existing one, SQL Server always 
+   replaces the entire database (not individual rows). Note that 
+   WITH REPLACE is only necessary when restoration fails.
