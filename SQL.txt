@@ -477,9 +477,13 @@ Import with SSMS:
 Just open an .sql file and execute it.
 
 Notes for SSMS:
-1. If an operation fails with "Exclusive access could not be obtained because 
-   the database is in use", probably you have a query window open, close it, 
-   click the server node and disconnect + reconnect.
-2. When you restore a database over an existing one, SQL Server always 
+1. When you restore a database over an existing one, SQL Server always 
    replaces the entire database (not individual rows). Note that 
    WITH REPLACE is only necessary when restoration fails.
+2. If an operation fails with "Exclusive access could not be obtained because 
+   the database is in use", you probably have a query window open. Close it, 
+   click the server node, and disconnect + reconnect. 
+   If you are restoring a database, you can also tick "Close existing 
+   connections to destination database" under "Options". Once you have finished, 
+   verify the database name to make sure that it is not showing "(Single User)". 
+   If it is, revert to MULTI_USER under database's "Properties - Options - State". 
