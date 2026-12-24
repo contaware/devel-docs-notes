@@ -478,7 +478,7 @@ Just open an .sql file and execute it.
 
 Notes for SSMS:
 1. When you restore a database over an existing one, SQL Server always 
-   replaces the entire database (not individual rows). Note that 
+   replaces the entire database (not individual tables or rows). Note that 
    WITH REPLACE is only necessary when restoration fails.
 2. If an operation fails with "Exclusive access could not be obtained because 
    the database is in use", you probably have a query window open. Close it, 
