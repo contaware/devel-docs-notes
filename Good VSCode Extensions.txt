@@ -4,8 +4,8 @@ Good VSCode Extensions
 autoDocstring - Python Docstring Generator (Nils Werner)
   - Type """ to generate a docString, use TAB to fill next field.
 Batch Runner (Nils Soderman)
-Continue (continue.dev)
-  - AI coding assistant which can connect to Local AI like LM Studio.
+Cline
+  - AI coding agent with zero-account and local-model workflow.
 C/C++ (microsoft.com)
 Code Spell Checker (streetsidesoftware.com)
   - By default it comes with English and lorem.
